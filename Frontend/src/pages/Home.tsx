@@ -6,24 +6,34 @@ type HomeProps = {
 
 function Home({ onLoginClick, onRegisterClick }: HomeProps) {
   const destinations = [
+    "Australia",
+    "United Kingdom",
+    "Canada",
+  ];
+
+  const steps = [
     {
-      name: "Australia",
-      description: "Explore world-class education and opportunities.",
-      image:
-        "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=800",
+      number: "01",
+      icon: "👤",
+      title: "Create Your Profile",
     },
     {
-      name: "United Kingdom",
-      description: "Discover prestigious universities and programmes.",
-      image:
-        "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800",
+      number: "02",
+      icon: "🎓",
+      title: "Discover Universities",
     },
     {
-      name: "Canada",
-      description: "Find exciting academic and career opportunities.",
-      image:
-        "https://images.unsplash.com/photo-1517935706615-2717063c2225?w=800",
+      number: "03",
+      icon: "✈️",
+      title: "Plan Your Journey",
     },
+  ];
+
+  const features = [
+    "University Recommendations",
+    "Explore Study Destinations",
+    "AI Counselling",
+    "Saved Universities",
   ];
 
   return (
@@ -36,14 +46,12 @@ function Home({ onLoginClick, onRegisterClick }: HomeProps) {
           </span>
 
           <h1>
-            Your dream university
-            <span> is closer than you think.</span>
+            Find Your Dream
+            <span> University.</span>
           </h1>
 
           <p>
-            Discover universities, explore study destinations
-            and find opportunities that match your academic
-            goals with Abroguide.
+            Your study abroad journey starts with Abroguide.
           </p>
 
           <div className="hero-buttons">
@@ -51,38 +59,12 @@ function Home({ onLoginClick, onRegisterClick }: HomeProps) {
               className="primary-button"
               onClick={onRegisterClick}
             >
-              Start Your Journey →
+              Get Started →
             </button>
 
             <a href="#how-it-works" className="secondary-button">
               Learn More
             </a>
-          </div>
-
-          <div className="hero-trust">
-            <span>✓ Personalised university discovery</span>
-            <span>✓ AI-powered study guidance</span>
-          </div>
-        </div>
-
-        <div className="hero-visual">
-          <div className="hero-image-card">
-            <img
-              src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1000"
-              alt="University students celebrating graduation"
-            />
-            <div className="hero-image-caption">
-              <span>Explore your possibilities</span>
-              <strong>Your future starts here.</strong>
-            </div>
-          </div>
-
-          <div className="hero-floating-card">
-            <span>✈</span>
-            <div>
-              <strong>Dream. Discover. Achieve.</strong>
-              <p>Your study abroad journey</p>
-            </div>
           </div>
         </div>
       </section>
@@ -90,29 +72,21 @@ function Home({ onLoginClick, onRegisterClick }: HomeProps) {
       {/* DESTINATIONS */}
       <section className="destinations-section" id="destinations">
         <div className="section-heading">
-          <span className="section-label">EXPLORE THE WORLD</span>
-          <h2>Popular Study Destinations</h2>
-          <p>
-            Explore popular countries and discover where
-            your education could take you.
-          </p>
+          <span className="section-label">
+            EXPLORE THE WORLD
+          </span>
+
+          <h2>Study Destinations</h2>
         </div>
 
         <div className="destination-grid">
           {destinations.map((destination) => (
             <article
               className="destination-card"
-              key={destination.name}
+              key={destination}
             >
-              <img
-                src={destination.image}
-                alt={destination.name}
-              />
-
               <div className="destination-info">
-                <h3>{destination.name}</h3>
-                <p>{destination.description}</p>
-                <a href="#home">Explore destination →</a>
+                <h3>{destination}</h3>
               </div>
             </article>
           ))}
@@ -122,101 +96,57 @@ function Home({ onLoginClick, onRegisterClick }: HomeProps) {
       {/* HOW IT WORKS */}
       <section className="how-section" id="how-it-works">
         <div className="section-heading">
-          <span className="section-label">SIMPLE AND STUDENT FRIENDLY</span>
+          <span className="section-label">
+            YOUR JOURNEY
+          </span>
+
           <h2>How Abroguide Works</h2>
-          <p>
-            Your study abroad journey, made easier in three steps.
-          </p>
         </div>
 
         <div className="steps-grid">
-          <div className="step-card">
-            <span className="step-number">01</span>
-            <div className="step-icon">👤</div>
-            <h3>Create Your Profile</h3>
-            <p>
-              Tell us about your academic background,
-              interests and study preferences.
-            </p>
-          </div>
+          {steps.map((step) => (
+            <div className="step-card" key={step.number}>
+              <span className="step-number">
+                {step.number}
+              </span>
 
-          <div className="step-card">
-            <span className="step-number">02</span>
-            <div className="step-icon">🎓</div>
-            <h3>Discover Universities</h3>
-            <p>
-              Explore university options that match
-              your profile and preferences.
-            </p>
-          </div>
+              <div className="step-icon">
+                {step.icon}
+              </div>
 
-          <div className="step-card">
-            <span className="step-number">03</span>
-            <div className="step-icon">✈️</div>
-            <h3>Plan Your Journey</h3>
-            <p>
-              Use AI-powered guidance to understand
-              your options and plan your next steps.
-            </p>
-          </div>
+              <h3>{step.title}</h3>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* FEATURES */}
       <section className="features-section" id="features">
         <div className="features-content">
-          <span className="section-label">WHY ABROGUIDE?</span>
-          <h2>Everything you need to explore your future.</h2>
-          <p>
-            From discovering universities to getting
-            personalised study guidance, Abroguide brings
-            your study abroad planning together.
-          </p>
+          <span className="section-label">
+            WHAT WE OFFER
+          </span>
+
+          <h2>Explore Abroguide</h2>
 
           <div className="feature-list">
-            <div>
-              <span>✓</span>
-              <p>Personalised university recommendations</p>
-            </div>
-            <div>
-              <span>✓</span>
-              <p>University and destination exploration</p>
-            </div>
-            <div>
-              <span>✓</span>
-              <p>AI-powered counselling assistance</p>
-            </div>
-            <div>
-              <span>✓</span>
-              <p>Save and compare university options</p>
-            </div>
-          </div>
-
-          <button
-            className="primary-button"
-            onClick={onRegisterClick}
-          >
-            Get Started →
-          </button>
-        </div>
-
-        <div className="features-visual">
-          <div className="feature-illustration">
-            <span>🎓</span>
-            <h3>Your dreams deserve a plan.</h3>
-            <p>Discover opportunities beyond borders.</p>
+            {features.map((feature) => (
+              <div key={feature}>
+                <span>✓</span>
+                <p>{feature}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ABOUT / CTA */}
+      {/* CALL TO ACTION */}
       <section className="home-cta" id="about">
-        <span className="section-label">YOUR JOURNEY STARTS TODAY</span>
-        <h2>Ready to explore your study abroad opportunities?</h2>
-        <p>
-          Take the first step towards discovering your
-          future university with Abroguide.
-        </p>
+        <span className="section-label">
+          START YOUR JOURNEY
+        </span>
+
+        <h2>Your Future Starts Here.</h2>
 
         <button
           className="cta-button"
@@ -227,7 +157,9 @@ function Home({ onLoginClick, onRegisterClick }: HomeProps) {
 
         <p className="cta-login">
           Already have an account?{" "}
-          <button onClick={onLoginClick}>Sign in</button>
+          <button onClick={onLoginClick}>
+            Sign in
+          </button>
         </p>
       </section>
     </>

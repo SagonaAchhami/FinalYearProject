@@ -1,5 +1,11 @@
 
-import { useState } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useNavigate,
+} from "react-router-dom";
 
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -10,76 +16,98 @@ import Profile from "./pages/Profile";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
-type Page = "home" | "login" | "register" | "dashboard" | "profile";
-
-function App() {
-  const [currentPage, setCurrentPage] = useState<Page>("home");
-
-  const goHome = () => setCurrentPage("home");
-  const goLogin = () => setCurrentPage("login");
-  const goRegister = () => setCurrentPage("register");
-  const goDashboard = () => setCurrentPage("dashboard");
-  const goProfile = () => setCurrentPage("profile");
+function AppRoutes() {
+  const navigate = useNavigate();
 
   return (
-    <>
+    <Routes>
+
       {/* PUBLIC HOME PAGE */}
-      {currentPage === "home" && (
-        <>
-          <Navbar
-            onLoginClick={goLogin}
-            onRegisterClick={goRegister}
-          />
+      <Route
+        path="/"
+        element={
+          <>
+            <Navbar
+              onLoginClick={() => navigate("/login")}
+              onRegisterClick={() => navigate("/register")}
+            />
 
-          <Home
-            onLoginClick={goLogin}
-            onRegisterClick={goRegister}
-          />
+            <Home
+              onLoginClick={() => navigate("/login")}
+              onRegisterClick={() => navigate("/register")}
+            />
 
-          <Footer />
-        </>
-      )}
+            <Footer />
+          </>
+        }
+      />
 
       {/* LOGIN PAGE */}
-      {currentPage === "login" && (
-  <Login
-    onLogin={goDashboard}
-    onRegisterClick={goRegister}
-    onHomeClick={goHome}
-  />
-)}
-      {/* REGISTRATION PAGE */}
-      {currentPage === "register" && (
-  <Register
-    onLoginClick={goLogin}
-    onHomeClick={goHome}
-  />
-)}
+      <Route
+        path="/login"
+        element={
+          <Login
+            onLogin={() => navigate("/dashboard")}
+            onRegisterClick={() => navigate("/register")}
+            onHomeClick={() => navigate("/")}
+          />
+        }
+      />
+
+      {/* REGISTER PAGE */}
+      <Route
+        path="/register"
+        element={
+          <Register
+            onLoginClick={() => navigate("/login")}
+            onHomeClick={() => navigate("/")}
+          />
+        }
+      />
 
       {/* STUDENT DASHBOARD */}
-      {currentPage === "dashboard" && (
-        <Dashboard />
-      )}
+      <Route
+        path="/dashboard"
+        element={<Dashboard />}
+      />
 
       {/* STUDENT PROFILE */}
-      {currentPage === "profile" && (
-        <>
-          <Navbar
-            onLoginClick={goLogin}
-            onRegisterClick={goRegister}
-          />
+      <Route
+        path="/profile"
+        element={
+          <>
+            <Navbar
+              onLoginClick={() => navigate("/login")}
+              onRegisterClick={() => navigate("/register")}
+            />
 
-          <Profile />
+            <Profile />
 
-          <button
-            onClick={goDashboard}
-            className="back-dashboard-button"
-          >
-            ← Back to Dashboard
-          </button>
-        </>
-      )}
-    </>
+            <button
+              onClick={() => navigate("/dashboard")}
+              className="back-dashboard-button"
+            >
+              ← Back to Dashboard
+            </button>
+          </>
+        }
+      />
+
+      {/* UNKNOWN PAGE */}
+      <Route
+        path="*"
+        element={<Navigate to="/" replace />}
+      />
+
+    </Routes>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
   );
 }
 
