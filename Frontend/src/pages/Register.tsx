@@ -1,7 +1,15 @@
 
 import { useState, type FormEvent } from "react";
 
-function Register() {
+type RegisterProps = {
+  onLoginClick: () => void;
+  onHomeClick: () => void;
+};
+
+function Register({
+  onLoginClick,
+  onHomeClick,
+}: RegisterProps) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -25,6 +33,7 @@ function Register() {
   return (
     <div className="login-page">
       <div className="login-container">
+
         <h1 className="logo">
           Abroguide<span>.</span>
         </h1>
@@ -91,9 +100,27 @@ function Register() {
           </button>
         </form>
 
-        <p className="register-text">
-          Already have an account? <span>Sign in</span>
-        </p>
+        <div className="auth-footer">
+          <p className="register-text">
+            Already have an account?{" "}
+            <button
+              type="button"
+              className="auth-switch-button"
+              onClick={onLoginClick}
+            >
+              Sign in
+            </button>
+          </p>
+
+          <button
+            type="button"
+            className="back-home-button"
+            onClick={onHomeClick}
+          >
+            ← Back to Home
+          </button>
+        </div>
+
       </div>
     </div>
   );

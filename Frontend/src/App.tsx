@@ -10,87 +10,74 @@ import Profile from "./pages/Profile";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
+type Page = "home" | "login" | "register" | "dashboard" | "profile";
+
 function App() {
-  const [currentPage, setCurrentPage] = useState("home");
+  const [currentPage, setCurrentPage] = useState<Page>("home");
+
+  const goHome = () => setCurrentPage("home");
+  const goLogin = () => setCurrentPage("login");
+  const goRegister = () => setCurrentPage("register");
+  const goDashboard = () => setCurrentPage("dashboard");
+  const goProfile = () => setCurrentPage("profile");
 
   return (
     <>
+      {/* PUBLIC HOME PAGE */}
       {currentPage === "home" && (
         <>
           <Navbar
-            onLoginClick={() => setCurrentPage("login")}
-            onRegisterClick={() => setCurrentPage("register")}
+            onLoginClick={goLogin}
+            onRegisterClick={goRegister}
           />
 
           <Home
-            onLoginClick={() => setCurrentPage("login")}
-            onRegisterClick={() => setCurrentPage("register")}
+            onLoginClick={goLogin}
+            onRegisterClick={goRegister}
           />
 
           <Footer />
         </>
       )}
 
+      {/* LOGIN PAGE */}
       {currentPage === "login" && (
-        <div>
-          <Login onLogin={() => setCurrentPage("dashboard")} />
-
-          <p className="auth-navigation">
-            New to Abroguide?{" "}
-            <button onClick={() => setCurrentPage("register")}>
-              Create an account
-            </button>
-            {" | "}
-            <button onClick={() => setCurrentPage("home")}>
-              Home
-            </button>
-          </p>
-        </div>
-      )}
-
+  <Login
+    onLogin={goDashboard}
+    onRegisterClick={goRegister}
+    onHomeClick={goHome}
+  />
+)}
+      {/* REGISTRATION PAGE */}
       {currentPage === "register" && (
-        <div>
-          <Register />
+  <Register
+    onLoginClick={goLogin}
+    onHomeClick={goHome}
+  />
+)}
 
-          <p className="auth-navigation">
-            Already have an account?{" "}
-            <button onClick={() => setCurrentPage("login")}>
-              Sign in
-            </button>
-            {" | "}
-            <button onClick={() => setCurrentPage("home")}>
-              Home
-            </button>
-          </p>
-        </div>
-      )}
-
+      {/* STUDENT DASHBOARD */}
       {currentPage === "dashboard" && (
-        <div>
-          <Navbar
-            onLoginClick={() => setCurrentPage("login")}
-            onRegisterClick={() => setCurrentPage("register")}
-          />
-          <Dashboard />
-        </div>
+        <Dashboard />
       )}
 
+      {/* STUDENT PROFILE */}
       {currentPage === "profile" && (
-        <div>
+        <>
           <Navbar
-            onLoginClick={() => setCurrentPage("login")}
-            onRegisterClick={() => setCurrentPage("register")}
+            onLoginClick={goLogin}
+            onRegisterClick={goRegister}
           />
 
           <Profile />
 
           <button
-            onClick={() => setCurrentPage("dashboard")}
-            style={{ margin: "20px" }}
+            onClick={goDashboard}
+            className="back-dashboard-button"
           >
-            Back to Dashboard
+            ← Back to Dashboard
           </button>
-        </div>
+        </>
       )}
     </>
   );
