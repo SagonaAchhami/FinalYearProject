@@ -6,7 +6,7 @@ import {
   Navigate,
   useNavigate,
 } from "react-router-dom";
-
+import Counsellor from "./pages/Counsellor";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -23,6 +23,7 @@ function AppRoutes() {
     <Routes>
 
       {/* PUBLIC HOME PAGE */}
+      <Route path="/counsellor" element={<Counsellor />} />
       <Route
         path="/"
         element={

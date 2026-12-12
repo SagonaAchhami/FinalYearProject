@@ -1,5 +1,14 @@
 @import "tailwindcss";
 /* Global Styles */
+:root {
+  --brown: #543416;
+  --ivory: #FFFEFA;
+  --beige: #F3E8D5;
+  --olive: #718044;
+  --white: #FFFFFF;
+  --text: #493A2D;
+  --border: #E5DED3;
+}
 * {
   margin: 0;
   padding: 0;
