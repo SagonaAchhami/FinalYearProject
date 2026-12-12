@@ -1,5 +1,7 @@
 
 import { useState, type FormEvent } from "react";
+import axios from "axios";
+import api from "../services/api";
 
 type RegisterProps = {
   onLoginClick: () => void;
@@ -15,19 +17,56 @@ function Register({
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  const handleRegister = (e: FormEvent<HTMLFormElement>) => {
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
+
+  const handleRegister = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    setErrorMessage("");
+    setSuccessMessage("");
+
     if (password !== confirmPassword) {
-      alert("Passwords do not match!");
+      setErrorMessage("Passwords do not match!");
       return;
     }
 
-    console.log("Full Name:", fullName);
-    console.log("Email:", email);
-    console.log("Registration form submitted!");
+    if (password.length < 8) {
+      setErrorMessage("Password must contain at least 8 characters.");
+      return;
+    }
 
-    alert("Registration form is working!");
+    try {
+      setLoading(true);
+
+      const response = await api.post("/auth/register", {
+        fullName,
+        email,
+        password,
+      });
+
+      setSuccessMessage(
+        response.data.message || "Account created successfully!"
+      );
+
+      setFullName("");
+      setEmail("");
+      setPassword("");
+      setConfirmPassword("");
+
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        setErrorMessage(
+          error.response?.data?.message ||
+          "Registration failed. Please try again."
+        );
+      } else {
+        setErrorMessage("Something went wrong. Please try again.");
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -95,8 +134,32 @@ function Register({
             />
           </div>
 
-          <button type="submit" className="login-button">
-            Create Account
+          {errorMessage && (
+            <p className="auth-error" role="alert">
+              {errorMessage}
+            </p>
+          )}
+
+          {successMessage && (
+            <div className="auth-success" role="status">
+              {successMessage}
+              <p>You can now sign in to your Abroguide account.</p>
+              <button
+                type="button"
+                className="auth-switch-button"
+                onClick={onLoginClick}
+              >
+                Go to Login
+              </button>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            className="login-button"
+            disabled={loading}
+          >
+            {loading ? "Creating Account..." : "Create Account"}
           </button>
         </form>
 

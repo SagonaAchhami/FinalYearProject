@@ -1240,3 +1240,82 @@ html {
 .back-home-button {
   font-size: 14px;
 }
+
+/* Abroguide authentication colour palette */
+
+.login-page {
+  background-color: #FFFEFA;
+  color: #493A2D;
+}
+
+.login-container {
+  background-color: #FFFFFF;
+  border: 1px solid #E5DED3;
+  border-radius: 18px;
+}
+
+.login-container h2 {
+  color: #543416;
+}
+
+.login-container .logo {
+  color: #543416;
+}
+
+.login-container .logo span {
+  color: #718044;
+}
+
+.login-container .subtitle,
+.login-container label {
+  color: #493A2D;
+}
+
+.login-container input {
+  background-color: #FFFEFA;
+  border: 1px solid #E5DED3;
+  color: #493A2D;
+}
+
+.login-container input:focus {
+  outline: 2px solid #718044;
+  border-color: #718044;
+}
+
+.login-button {
+  background-color: #718044;
+  color: #FFFFFF;
+  border: none;
+}
+
+.login-button:hover {
+  background-color: #5D6B35;
+}
+
+.login-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.auth-switch-button {
+  color: #718044;
+}
+
+.back-home-button {
+  color: #543416;
+}
+
+.auth-error {
+  color: #B42318;
+  background-color: #FCE8E6;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.auth-success {
+  color: #52632E;
+  background-color: #EEF1E5;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
