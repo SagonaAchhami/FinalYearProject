@@ -9,11 +9,7 @@ type LoginProps = {
   onHomeClick: () => void;
 };
 
-function Login({
-  onLogin,
-  onRegisterClick,
-  onHomeClick,
-}: LoginProps) {
+function Login({ onLogin, onRegisterClick, onHomeClick }: LoginProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -33,7 +29,6 @@ function Login({
 
       const { token, user } = response.data;
 
-      // Store the authentication details for this browser session.
       sessionStorage.setItem("token", token);
       sessionStorage.setItem("user", JSON.stringify(user));
 
@@ -53,12 +48,10 @@ function Login({
   };
 
   return (
-    <div className="login-page">
-      <div className="login-container">
+    <div className="login-page min-h-screen flex items-center justify-center px-4 py-3">
+      <div className="login-container w-full max-w-md !my-0 !p-6">
 
-        <h1 className="logo">
-          Abroguide<span>.</span>
-        </h1>
+        <h1 className="logo">Abroguide<span>.</span></h1>
 
         <h2>Welcome Back!</h2>
 
@@ -67,9 +60,8 @@ function Login({
         </p>
 
         <form onSubmit={handleLogin}>
-          <div className="form-group">
+          <div className="form-group !mb-3">
             <label htmlFor="email">Email Address</label>
-
             <input
               type="email"
               id="email"
@@ -80,9 +72,8 @@ function Login({
             />
           </div>
 
-          <div className="form-group">
+          <div className="form-group !mb-3">
             <label htmlFor="password">Password</label>
-
             <input
               type="password"
               id="password"
@@ -94,9 +85,7 @@ function Login({
           </div>
 
           {errorMessage && (
-            <p className="auth-error" role="alert">
-              {errorMessage}
-            </p>
+            <p className="auth-error" role="alert">{errorMessage}</p>
           )}
 
           <button

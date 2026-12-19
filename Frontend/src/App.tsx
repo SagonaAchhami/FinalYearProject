@@ -6,24 +6,37 @@ import {
   Navigate,
   useNavigate,
 } from "react-router-dom";
-import Counsellor from "./pages/Counsellor";
+
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
+import Counsellor from "./pages/Counsellor";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import Sidebar from "./components/Sidebar";
+
+function StudentLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex min-h-screen bg-[#FFFEFA]">
+      <Sidebar />
+
+      <div className="flex-1">
+        <Navbar isStudent />
+        <main className="p-6">{children}</main>
+      </div>
+    </div>
+  );
+}
 
 function AppRoutes() {
   const navigate = useNavigate();
 
   return (
     <Routes>
-
-      {/* PUBLIC HOME PAGE */}
-      <Route path="/counsellor" element={<Counsellor />} />
+      {/* HOME PAGE */}
       <Route
         path="/"
         element={
@@ -32,18 +45,16 @@ function AppRoutes() {
               onLoginClick={() => navigate("/login")}
               onRegisterClick={() => navigate("/register")}
             />
-
             <Home
               onLoginClick={() => navigate("/login")}
               onRegisterClick={() => navigate("/register")}
             />
-
             <Footer />
           </>
         }
       />
 
-      {/* LOGIN PAGE */}
+      {/* LOGIN */}
       <Route
         path="/login"
         element={
@@ -55,7 +66,7 @@ function AppRoutes() {
         }
       />
 
-      {/* REGISTER PAGE */}
+      {/* REGISTER */}
       <Route
         path="/register"
         element={
@@ -66,40 +77,36 @@ function AppRoutes() {
         }
       />
 
-      {/* STUDENT DASHBOARD */}
+      {/* STUDENT PAGES */}
       <Route
         path="/dashboard"
-        element={<Dashboard />}
+        element={
+          <StudentLayout>
+            <Dashboard />
+          </StudentLayout>
+        }
       />
 
-      {/* STUDENT PROFILE */}
       <Route
         path="/profile"
         element={
-          <>
-            <Navbar
-              onLoginClick={() => navigate("/login")}
-              onRegisterClick={() => navigate("/register")}
-            />
-
+          <StudentLayout>
             <Profile />
+          </StudentLayout>
+        }
+      />
 
-            <button
-              onClick={() => navigate("/dashboard")}
-              className="back-dashboard-button"
-            >
-              ← Back to Dashboard
-            </button>
-          </>
+      <Route
+        path="/counsellor"
+        element={
+          <StudentLayout>
+            <Counsellor />
+          </StudentLayout>
         }
       />
 
       {/* UNKNOWN PAGE */}
-      <Route
-        path="*"
-        element={<Navigate to="/" replace />}
-      />
-
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

@@ -16,9 +16,7 @@ function Sidebar() {
   return (
     <aside className="flex min-h-screen w-44 shrink-0 flex-col bg-[#543416] px-3 py-5 text-[#FFFEFA] sm:w-52 sm:px-4">
       <div className="mb-10 flex items-center gap-2 px-1">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F3E8D5] text-lg text-[#543416]">
-          ◈
-        </div>
+        
         <h1 className="text-lg font-bold tracking-tight">
           Abroguide<span className="text-[#F3E8D5]">.</span>
         </h1>

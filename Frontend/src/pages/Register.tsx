@@ -8,22 +8,17 @@ type RegisterProps = {
   onHomeClick: () => void;
 };
 
-function Register({
-  onLoginClick,
-  onHomeClick,
-}: RegisterProps) {
+function Register({ onLoginClick, onHomeClick }: RegisterProps) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
   const handleRegister = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
     setErrorMessage("");
     setSuccessMessage("");
 
@@ -54,7 +49,6 @@ function Register({
       setEmail("");
       setPassword("");
       setConfirmPassword("");
-
     } catch (error) {
       if (axios.isAxiosError(error)) {
         setErrorMessage(
@@ -70,12 +64,10 @@ function Register({
   };
 
   return (
-    <div className="login-page">
-      <div className="login-container">
+    <div className="login-page min-h-screen flex items-center justify-center px-4 py-3">
+      <div className="login-container w-full max-w-md !my-0 !p-6">
 
-        <h1 className="logo">
-          Abroguide<span>.</span>
-        </h1>
+        <h1 className="logo">Abroguide<span>.</span></h1>
 
         <h2>Create Account</h2>
 
@@ -84,7 +76,7 @@ function Register({
         </p>
 
         <form onSubmit={handleRegister}>
-          <div className="form-group">
+          <div className="form-group !mb-3">
             <label htmlFor="fullName">Full Name</label>
             <input
               type="text"
@@ -96,7 +88,7 @@ function Register({
             />
           </div>
 
-          <div className="form-group">
+          <div className="form-group !mb-3">
             <label htmlFor="email">Email Address</label>
             <input
               type="email"
@@ -108,7 +100,7 @@ function Register({
             />
           </div>
 
-          <div className="form-group">
+          <div className="form-group !mb-3">
             <label htmlFor="password">Password</label>
             <input
               type="password"
@@ -121,7 +113,7 @@ function Register({
             />
           </div>
 
-          <div className="form-group">
+          <div className="form-group !mb-3">
             <label htmlFor="confirmPassword">Confirm Password</label>
             <input
               type="password"
@@ -135,9 +127,7 @@ function Register({
           </div>
 
           {errorMessage && (
-            <p className="auth-error" role="alert">
-              {errorMessage}
-            </p>
+            <p className="auth-error" role="alert">{errorMessage}</p>
           )}
 
           {successMessage && (
