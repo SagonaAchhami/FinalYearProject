@@ -13,6 +13,7 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import Counsellor from "./pages/Counsellor";
+import SavedUniversities from "./pages/SavedUniversities";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -22,7 +23,6 @@ function StudentLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen bg-[#FFFEFA]">
       <Sidebar />
-
       <div className="flex-1">
         <Navbar isStudent />
         <main className="p-6">{children}</main>
@@ -36,7 +36,6 @@ function AppRoutes() {
 
   return (
     <Routes>
-      {/* HOME PAGE */}
       <Route
         path="/"
         element={
@@ -54,7 +53,6 @@ function AppRoutes() {
         }
       />
 
-      {/* LOGIN */}
       <Route
         path="/login"
         element={
@@ -66,7 +64,6 @@ function AppRoutes() {
         }
       />
 
-      {/* REGISTER */}
       <Route
         path="/register"
         element={
@@ -77,35 +74,26 @@ function AppRoutes() {
         }
       />
 
-      {/* STUDENT PAGES */}
       <Route
         path="/dashboard"
-        element={
-          <StudentLayout>
-            <Dashboard />
-          </StudentLayout>
-        }
+        element={<StudentLayout><Dashboard /></StudentLayout>}
       />
 
       <Route
         path="/profile"
-        element={
-          <StudentLayout>
-            <Profile />
-          </StudentLayout>
-        }
+        element={<StudentLayout><Profile /></StudentLayout>}
       />
 
       <Route
         path="/counsellor"
-        element={
-          <StudentLayout>
-            <Counsellor />
-          </StudentLayout>
-        }
+        element={<StudentLayout><Counsellor /></StudentLayout>}
       />
 
-      {/* UNKNOWN PAGE */}
+      <Route
+        path="/saved-universities"
+        element={<StudentLayout><SavedUniversities /></StudentLayout>}
+      />
+
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
