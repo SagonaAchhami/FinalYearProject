@@ -1,109 +1,109 @@
 
+import { useEffect, useState } from "react";
+import api from "../services/api";
+
 function Profile() {
+  const [profile, setProfile] = useState({
+    fullName: "",
+    email: "",
+    nationality: "",
+    phoneNumber: "",
+    qualification: "",
+    gpa: "",
+    graduationYear: "",
+    ielts: "",
+    greGmat: "",
+    workExperience: "",
+    targetDegree: "",
+    preferredIntake: "",
+    annualBudget: "",
+  });
+
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    api.get("/users/me")
+      .then((res) => setProfile((prev) => ({ ...prev, ...res.data.user })))
+      .catch(() => setMessage("Unable to load profile."));
+  }, []);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    setProfile({ ...profile, [e.target.name]: e.target.value });
+  };
+
+  const handleSave = async () => {
+    setLoading(true);
+    setMessage("");
+
+    try {
+      await api.put("/users/me", profile);
+      setMessage("Profile updated successfully!");
+    } catch {
+      setMessage("Unable to update profile.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const inputStyle =
     "w-full h-11 rounded-lg border border-[#E5DED3] bg-[#FFFEFA] px-3 text-sm text-[#493A2D] outline-none focus:border-[#718044]";
 
-  const labelStyle =
-    "mb-2 block text-sm font-medium text-[#493A2D]";
+  const labelStyle = "mb-2 block text-sm font-medium text-[#493A2D]";
+
+  const fields = [
+    ["fullName", "Full name"],
+    ["email", "Email address"],
+    ["nationality", "Nationality"],
+    ["phoneNumber", "Phone number"],
+    ["qualification", "Current qualification"],
+    ["gpa", "GPA / Percentage"],
+    ["graduationYear", "Graduation year"],
+    ["ielts", "English test (IELTS)"],
+    ["greGmat", "GRE / GMAT (Optional)"],
+    ["workExperience", "Work experience"],
+  ];
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6">
+      <h1 className="text-2xl font-bold text-[#543416]">My Profile</h1>
 
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-[#543416]">
-            My Profile
-          </h1>
-          
-        </div>
-
-        <button className="rounded-lg bg-[#718044] px-5 py-3 text-sm font-semibold text-white hover:bg-[#5F6C38]">
-          Ask AI Counsellor
-        </button>
-      </div>
-
-      {/* Student Overview */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E5DED3] bg-white p-6">
-        <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#543416] text-lg font-bold text-white">
-            SN
-          </div>
-
-          <div>
-            <h2 className="font-bold text-[#543416]">
-              Student Name
-            </h2>
-            <p className="mt-1 text-sm text-[#493A2D]/60">
-              Student Profile
-            </p>
-          </div>
-        </div>
-
-        <div>
-          <p className="mb-2 text-sm font-semibold text-[#718044]">
-            85% Complete
-          </p>
-          <div className="h-2 w-40 overflow-hidden rounded-full bg-[#F3E8D5]">
-            <div className="h-full w-[85%] rounded-full bg-[#718044]" />
-          </div>
-        </div>
-      </div>
-
-      {/* Personal Information */}
-      <section className="rounded-2xl border border-[#E5DED3] bg-white p-6 sm:p-7">
-        <h2 className="text-lg font-bold text-[#543416]">
+      <section className="rounded-2xl border border-[#E5DED3] bg-white p-6">
+        <h2 className="mb-5 text-lg font-bold text-[#543416]">
           Personal Information
         </h2>
-        
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          {["Full name", "Email address", "Nationality", "Phone number"].map(
-            (item) => (
-              <div key={item}>
-                <label className={labelStyle}>{item}</label>
-                <input className={inputStyle} />
-              </div>
-            )
-          )}
-        </div>
-      </section>
-
-      {/* Academic Information */}
-      <section className="rounded-2xl border border-[#E5DED3] bg-white p-6 sm:p-7">
-        <h2 className="text-lg font-bold text-[#543416]">
-          Academic Background & Test Scores
-        </h2>
-        
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            "Current qualification",
-            "GPA / Percentage",
-            "Graduation year",
-            "English test (IELTS)",
-            "GRE / GMAT (Optional)",
-            "Work experience",
-          ].map((item) => (
-            <div key={item}>
-              <label className={labelStyle}>{item}</label>
-              <input className={inputStyle} />
+          {fields.map(([name, label]) => (
+            <div key={name}>
+              <label className={labelStyle}>{label}</label>
+              <input
+                name={name}
+                value={profile[name as keyof typeof profile]}
+                onChange={handleChange}
+                className={inputStyle}
+                readOnly={name === "email"}
+              />
             </div>
           ))}
         </div>
       </section>
 
-      {/* Study Preferences */}
-      <section className="rounded-2xl border border-[#E5DED3] bg-white p-6 sm:p-7">
-        <h2 className="text-lg font-bold text-[#543416]">
+      <section className="rounded-2xl border border-[#E5DED3] bg-white p-6">
+        <h2 className="mb-5 text-lg font-bold text-[#543416]">
           Study Preferences
         </h2>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <div>
             <label className={labelStyle}>Target degree</label>
-            <select className={inputStyle}>
-              <option>Select degree</option>
+            <select
+              name="targetDegree"
+              value={profile.targetDegree}
+              onChange={handleChange}
+              className={inputStyle}
+            >
+              <option value="">Select degree</option>
               <option>Bachelor's</option>
               <option>Master's</option>
               <option>PhD</option>
@@ -112,8 +112,13 @@ function Profile() {
 
           <div>
             <label className={labelStyle}>Preferred intake</label>
-            <select className={inputStyle}>
-              <option>Select intake</option>
+            <select
+              name="preferredIntake"
+              value={profile.preferredIntake}
+              onChange={handleChange}
+              className={inputStyle}
+            >
+              <option value="">Select intake</option>
               <option>January</option>
               <option>May</option>
               <option>September</option>
@@ -122,21 +127,30 @@ function Profile() {
 
           <div>
             <label className={labelStyle}>Annual budget (USD)</label>
-            <input className={inputStyle} placeholder="Enter budget" />
+            <input
+              name="annualBudget"
+              value={profile.annualBudget}
+              onChange={handleChange}
+              className={inputStyle}
+              placeholder="Enter budget"
+            />
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap justify-end gap-3 border-t border-[#E5DED3] pt-5">
-          <button className="rounded-lg bg-[#F3E8D5] px-5 py-3 text-sm font-semibold text-[#543416] hover:bg-[#EBDCC4]">
-            Discard Changes
-          </button>
-
-          <button className="rounded-lg bg-[#543416] px-5 py-3 text-sm font-semibold text-white hover:bg-[#402710]">
-            Save & Update Matches
+        <div className="mt-6 flex justify-end border-t border-[#E5DED3] pt-5">
+          <button
+            onClick={handleSave}
+            disabled={loading}
+            className="rounded-lg bg-[#543416] px-5 py-3 text-sm font-semibold text-white hover:bg-[#402710] disabled:opacity-50"
+          >
+            {loading ? "Saving..." : "Save Profile"}
           </button>
         </div>
-      </section>
 
+        {message && (
+          <p className="mt-4 text-sm text-[#718044]">{message}</p>
+        )}
+      </section>
     </div>
   );
 }

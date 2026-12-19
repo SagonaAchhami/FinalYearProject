@@ -33,55 +33,61 @@ function Dashboard() {
   ];
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-6">
+    <div className="mx-auto w-full max-w-7xl space-y-8">
 
       {/* Welcome */}
-      <section className="flex flex-wrap items-center justify-between gap-3">
+      <section className="flex flex-wrap items-center justify-between gap-5">
         <div>
-          <p className="text-xs font-semibold tracking-wider text-[#718044]">
+          <p className="text-xs font-semibold tracking-widest text-[#718044]">
             STUDENT PORTAL
           </p>
-          <h1 className="mt-1 text-2xl font-bold text-[#543416]">
+
+          <h1 className="mt-2 text-2xl font-bold text-[#543416] sm:text-3xl">
             Welcome to Abroguide!
           </h1>
-          <p className="mt-1 text-sm text-[#493A2D]/60">
+
+          <p className="mt-2 text-sm text-[#796B5D]">
             Your study abroad journey starts here.
           </p>
         </div>
 
         <button
           onClick={() => navigate("/profile")}
-          className="rounded-lg bg-[#543416] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#718044]"
+          className="rounded-lg bg-[#543416] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#718044]"
         >
           My Profile →
         </button>
       </section>
 
       {/* Welcome Banner */}
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#543416] px-6 py-5 text-white">
-        <div>
-          <h2 className="text-xl font-bold">
+      <section className="flex flex-wrap items-center justify-between gap-6 rounded-2xl bg-[#543416] px-7 py-8 text-white sm:px-9">
+        <div className="max-w-2xl">
+          <h2 className="text-xl font-bold sm:text-2xl">
             Plan Your Study Abroad Journey
           </h2>
-          <p className="mt-1 text-sm text-white/75">
-            Complete your profile to discover suitable universities.
+
+          <p className="mt-3 text-sm leading-7 text-white/75">
+            Complete your profile to discover suitable universities and study opportunities.
           </p>
         </div>
 
         <button
           onClick={() => navigate("/profile")}
-          className="rounded-lg bg-[#F3E8D5] px-4 py-2.5 text-sm font-semibold text-[#543416] hover:bg-white"
+          className="shrink-0 rounded-lg bg-[#F3E8D5] px-5 py-3 text-sm font-semibold text-[#543416] transition hover:bg-white"
         >
           Complete Profile
         </button>
       </section>
 
       {/* Profile Summary */}
-      <section className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-[#E5DED3] bg-white p-5">
-          <h2 className="font-bold text-[#543416]">Student Profile</h2>
+      <section className="grid gap-6 md:grid-cols-2">
 
-          <div className="mt-3 space-y-2 text-sm text-[#493A2D]">
+        <div className="rounded-2xl border border-[#E5DED3] bg-white p-6">
+          <h2 className="text-lg font-bold text-[#543416]">
+            Student Profile
+          </h2>
+
+          <div className="mt-5 space-y-3 text-sm text-[#493A2D]">
             <p><strong>Name:</strong> Student Name</p>
             <p><strong>Email:</strong> student@example.com</p>
             <p><strong>Study Interest:</strong> Not added yet</p>
@@ -89,53 +95,62 @@ function Dashboard() {
 
           <button
             onClick={() => navigate("/profile")}
-            className="mt-3 text-sm font-semibold text-[#718044] hover:underline"
+            className="mt-6 text-sm font-semibold text-[#718044] hover:underline"
           >
             Update Profile →
           </button>
         </div>
 
-        <div className="rounded-xl border border-[#E5DED3] bg-white p-5">
-          <h2 className="font-bold text-[#543416]">Profile Completion</h2>
-          <p className="mt-2 text-sm text-[#493A2D]/60">
+        <div className="rounded-2xl border border-[#E5DED3] bg-white p-6">
+          <h2 className="text-lg font-bold text-[#543416]">
+            Profile Completion
+          </h2>
+
+          <p className="mt-3 text-sm text-[#796B5D]">
             Your profile is 25% complete.
           </p>
 
-          <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-[#F3E8D5]">
+          <div className="mt-5 h-3 overflow-hidden rounded-full bg-[#F3E8D5]">
             <div className="h-full w-1/4 rounded-full bg-[#718044]" />
           </div>
 
           <button
             onClick={() => navigate("/profile")}
-            className="mt-3 text-sm font-semibold text-[#718044] hover:underline"
+            className="mt-5 text-sm font-semibold text-[#718044] hover:underline"
           >
             Complete your profile →
           </button>
         </div>
+
       </section>
 
       {/* Quick Actions */}
       <section>
-        <h2 className="mb-3 text-lg font-bold text-[#543416]">
-          Quick Actions
-        </h2>
+        <div className="mb-5">
+          <h2 className="text-xl font-bold text-[#543416]">
+            Quick Actions
+          </h2>
+          <p className="mt-1 text-sm text-[#796B5D]">
+            Everything you need for your study abroad journey.
+          </p>
+        </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {quickActions.map((action) => (
             <button
               key={action.title}
               onClick={() => navigate(action.path)}
-              className="rounded-xl border border-[#E5DED3] bg-white p-4 text-left transition hover:shadow-md"
+              className="flex min-h-44 flex-col items-start rounded-2xl border border-[#E5DED3] bg-white p-6 text-left transition hover:-translate-y-1 hover:shadow-md"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F3E8D5] text-xl">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F3E8D5] text-2xl">
                 {action.icon}
               </span>
 
-              <h3 className="mt-3 text-sm font-bold text-[#543416]">
+              <h3 className="mt-5 text-sm font-bold text-[#543416]">
                 {action.title}
               </h3>
 
-              <p className="mt-1 text-xs leading-5 text-[#493A2D]/60">
+              <p className="mt-2 text-xs leading-6 text-[#796B5D]">
                 {action.description}
               </p>
             </button>
@@ -145,20 +160,31 @@ function Dashboard() {
 
       {/* Popular Destinations */}
       <section>
-        <h2 className="mb-3 text-lg font-bold text-[#543416]">
-          Popular Study Destinations
-        </h2>
+        <div className="mb-5">
+          <h2 className="text-xl font-bold text-[#543416]">
+            Popular Study Destinations
+          </h2>
 
-        <div className="grid gap-3 sm:grid-cols-3">
+          <p className="mt-1 text-sm text-[#796B5D]">
+            Explore countries for your international education.
+          </p>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-3">
           {["Australia", "United Kingdom", "Canada"].map((country) => (
             <div
               key={country}
-              className="rounded-xl border border-[#E5DED3] bg-white p-4"
+              className="rounded-2xl border border-[#E5DED3] bg-white p-6 transition hover:shadow-md"
             >
-              <h3 className="text-sm font-bold text-[#543416]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F3E8D5] text-xl">
+                🎓
+              </div>
+
+              <h3 className="mt-4 font-bold text-[#543416]">
                 {country}
               </h3>
-              <p className="mt-1 text-xs text-[#493A2D]/60">
+
+              <p className="mt-2 text-sm text-[#796B5D]">
                 Discover study opportunities.
               </p>
             </div>
@@ -167,11 +193,16 @@ function Dashboard() {
       </section>
 
       {/* Saved Universities */}
-      <section>
+      <section className="space-y-5">
+        <h2 className="text-xl font-bold text-[#543416]">
+          Saved Universities
+        </h2>
+
         <SavedUniversities />
       </section>
 
-      <footer className="border-t border-[#E5DED3] py-3 text-center text-xs text-[#493A2D]/60">
+      {/* Footer */}
+      <footer className="border-t border-[#E5DED3] py-6 text-center text-xs text-[#796B5D]">
         © 2026 Abroguide. Your study abroad journey starts here.
       </footer>
 
