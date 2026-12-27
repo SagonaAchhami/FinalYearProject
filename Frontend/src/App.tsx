@@ -14,6 +14,7 @@ import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import Counsellor from "./pages/Counsellor";
 import SavedUniversities from "./pages/SavedUniversities";
+import Recommendations from "./pages/Recommendations";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -79,6 +80,10 @@ function AppRoutes() {
         path="/dashboard"
         element={<StudentLayout><Dashboard /></StudentLayout>}
       />
+      <Route
+  path="/recommendations"
+  element={<StudentLayout><Recommendations /></StudentLayout>}
+/>
       <Route
   path="/universities"
   element={<StudentLayout><ExploreUniversities /></StudentLayout>}
