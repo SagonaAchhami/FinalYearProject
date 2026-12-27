@@ -37,7 +37,8 @@ function Profile() {
     setMessage("");
 
     try {
-      await api.put("/users/me", profile);
+      const { email, ...updatedProfile } = profile;
+      await api.put("/users/me", updatedProfile);
       setMessage("Profile updated successfully!");
     } catch {
       setMessage("Unable to update profile.");

@@ -1,1 +1,0 @@
-<Route path="/counsellor" element={<Counsellor />} />

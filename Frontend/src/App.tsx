@@ -18,6 +18,7 @@ import SavedUniversities from "./pages/SavedUniversities";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Sidebar from "./components/Sidebar";
+import ExploreUniversities from "./pages/ExploreUniversities";
 
 function StudentLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -78,6 +79,10 @@ function AppRoutes() {
         path="/dashboard"
         element={<StudentLayout><Dashboard /></StudentLayout>}
       />
+      <Route
+  path="/universities"
+  element={<StudentLayout><ExploreUniversities /></StudentLayout>}
+/>
 
       <Route
         path="/profile"
